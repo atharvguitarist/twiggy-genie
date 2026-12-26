@@ -2,8 +2,8 @@
 
 Order food by talking, from Twiggy's own chat or any assistant that speaks MCP. One backend, one MCP server, one web agent, and the same safety rules for all of them.
 
-- **Live app:** _add the Vercel link here after the first deploy_
-- **MCP endpoint:** `<live app>/mcp`
+- **Live app:** https://twiggy-genie-smoky-eta.vercel.app
+- **MCP endpoint:** `https://twiggy-genie-smoky-eta.vercel.app/mcp`
 - **Design and trade-offs:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Try it
@@ -23,6 +23,7 @@ Things to say: "something spicy under 300 in 30 minutes, no peanuts", "make it t
 For tests, make a new user and token in one call:
 
 ```bash
+APP=https://twiggy-genie-smoky-eta.vercel.app
 curl -X POST "$APP/api/eval/token" -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # {"token":"twg_eval_..."}
@@ -42,7 +43,7 @@ npx @modelcontextprotocol/inspector --cli "$APP/mcp" --transport http \
 ```json
 { "mcpServers": { "twiggy": {
   "command": "npx",
-  "args": ["-y", "mcp-remote", "https://YOUR-APP/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
+  "args": ["-y", "mcp-remote", "https://twiggy-genie-smoky-eta.vercel.app/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
   "env": { "TWIGGY_AUTH": "Bearer twg_mcp_..." }
 } } }
 ```
