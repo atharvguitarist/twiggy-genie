@@ -18,11 +18,14 @@ import { checkDish, normaliseAllergens } from '../lib/policy';
 
 const arg = (name: string, fallback = '') => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
 const engine = arg('engine', 'rules') as 'rules' | 'llm';
-const modelId = arg('model', (process.env.GENIE_MODELS ?? 'gemini-3.8-flash').split(',')[0]);
+const modelId = arg('model', (process.env.GENIE_MODELS || 'gemini-3.5-flash-lite').split(',')[0]);
 const rpm = Number(arg('rpm', '0'));
 const only = arg('only').split(',').filter(Boolean);
 const key = process.env.GEMINI_API_KEY;
 if (engine === 'llm' && !key) { console.error('Set GEMINI_API_KEY to run the LLM evals.'); process.exit(1); }
+
+// Pacing for a free key adds long waits inside each call, which must not look like a model that went quiet.
+if (engine === 'llm') process.env.GENIE_SILENCE_MS = '180000';
 
 /** Paid list price, rupee-free: dollars per million tokens, from Google's pricing page on 27 Dec 2026. */
 const newYear = Date.now() >= Date.parse('2027-01-01T00:00:00Z');
