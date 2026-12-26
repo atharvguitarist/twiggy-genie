@@ -1,0 +1,1442 @@
+{
+ "summary": {
+  "engine": "rules",
+  "model": "none",
+  "date": "2026-12-26",
+  "intents": 47,
+  "sample_success": "40/40",
+  "extra_success": "7/7",
+  "constraint_violations": 0,
+  "avg_tool_calls": 4,
+  "latency_p50_ms": 31,
+  "latency_p95_ms": 54,
+  "total_cost_usd": 0,
+  "cost_per_intent_usd": 0
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    105,
+    44
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85. ₹272, about 23 minutes, to MG Road, Bengaluru. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-71798E61 is placed with Sweet Corner 85. It should reach you in about 23 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "city": "Mumbai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    57,
+    34
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Sprouts Chaat from Urban Darbar 110. ₹405, about 45 minutes, to Bandra, Mumbai. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-782965D7 is placed with Urban Darbar 110. It should reach you in about 45 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "city": "Chennai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    57
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Prawn Curry (Combo) contains shellfish, which this customer avoids. Would you like Medu Vada (Special) (₹341, Tiffin Junction 90) instead? There is also Masala Dosa or Lemon Rice (Combo).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "city": "Delhi",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 0,
+   "turns": 1,
+   "latencies_ms": [
+    4
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "Happy to. Are you after something spicy, something light, or a sweet?",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "city": "Pune",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    46
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I could not find paneer biryani near you that fits. Would you like Gulab Jamun (Large) (₹126, Coastal Point 47) instead? There is also Gulab Jamun (Combo) or Rasmalai (Large).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    45
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I could not find a restaurant called Spice House 7 near you. Would you like Medu Vada (₹341, Sweet Corner 85) instead? There is also Masala Dosa (Large) or Idli Sambar.",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    45,
+    23
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Medu Vada from Sweet Corner 85. ₹341, about 26 minutes, to MG Road, Bengaluru. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-CCB99CFF is placed with Sweet Corner 85. It should reach you in about 26 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "city": "Mumbai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    34,
+    24
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116. ₹572, about 33 minutes, to Bandra, Mumbai. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-3B19F1EC is placed with Tiffin Co 116. It should reach you in about 33 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "city": "Delhi",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    46,
+    25
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Paneer Butter Masala (Combo) from Dragon Express 9. ₹341, about 33 minutes, to Connaught Place, Delhi. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-59B28D91 is placed with Dragon Express 9. It should reach you in about 33 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Hyderabad",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 4,
+   "turns": 1,
+   "latencies_ms": [
+    50
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I could not find any Chinese place near you that fits. Would you like Veg Thali (Coastal) (Regular) (₹399, Sweet Express 40) instead? There is also Veg Thali (Coastal) (Large) or Veg Thali (Coastal) (Regular).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "city": "Pune",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 0,
+   "turns": 1,
+   "latencies_ms": [
+    4
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "Your cart is empty, so I am not sure what to change. Which dish would you like?",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "city": "Chennai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    40
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Egg Fried Rice (Combo) contains egg, which this customer avoids. Would you like Medu Vada (Special) (₹341, Tiffin Junction 90) instead? There is also Masala Dosa or Lemon Rice (Combo).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    34,
+    23
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Peanut Chikki (Special) from Biryani Express 31. ₹124, about 31 minutes, to MG Road, Bengaluru. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-7AA812B7 is placed with Biryani Express 31. It should reach you in about 31 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Mumbai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    37,
+    24
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Mysore Masala Dosa (Large) from Desi Kitchen 74. ₹272, about 28 minutes, to Bandra, Mumbai. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-43CF39E3 is placed with Desi Kitchen 74. It should reach you in about 28 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "city": "Delhi",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    45
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I could not find chicken biryani near you that fits. Would you like Pav Bhaji (Regular) (₹92, Dosa Cafe 21) instead? There is also Vada Pav or Bhel Puri (Regular).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "city": "Hyderabad",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    39,
+    21
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Idli Sambar (Large) from Dosa Darbar 58. ₹272, about 49 minutes, to Abids, Hyderabad. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-F61DA4B0 is placed with Dosa Darbar 58. It should reach you in about 49 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Pune",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 4,
+   "turns": 1,
+   "latencies_ms": [
+    51
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Veg Manchurian (Special) contains soy, which this customer avoids. Would you like Gulab Jamun (Large) (₹126, Coastal Point 47) instead? There is also Gulab Jamun (Combo) or Rasmalai (Large).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "city": "Chennai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 0,
+   "turns": 1,
+   "latencies_ms": [
+    4
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "Your cart is empty, so I am not sure what to change. Which dish would you like?",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    46
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Egg Fried Rice (Special) contains egg, which this customer avoids. Would you like Medu Vada (₹341, Sweet Corner 85) instead? There is also Masala Dosa (Large) or Idli Sambar.",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "city": "Mumbai",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 4,
+   "turns": 1,
+   "latencies_ms": [
+    42
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I could not find any Desserts place near you that fits. Would you like Pani Puri (₹136, Spice Point 50) instead? There is also Pav Bhaji or Pani Puri (Special).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Delhi",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    43,
+    19
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Vada Pav from Dosa Cafe 21. ₹92, about 21 minutes, to Connaught Place, Delhi. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-46A7273C is placed with Dosa Cafe 21. It should reach you in about 21 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "city": "Hyderabad",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    31,
+    27
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "2 × Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76. ₹572, about 25 minutes, to Abids, Hyderabad. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-4111E27C is placed with Tiffin Express 76. It should reach you in about 25 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "city": "Pune",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    54,
+    22
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Jeera Rice from Masala Kitchen 17. ₹286, about 36 minutes, to Shivaji Nagar, Pune. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-87A6E2CF is placed with Masala Kitchen 17. It should reach you in about 36 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Chennai",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 4,
+   "turns": 1,
+   "latencies_ms": [
+    48
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Chilli Paneer (Special) contains soy, which this customer avoids. Would you like Medu Vada (Special) (₹341, Tiffin Junction 90) instead? There is also Masala Dosa or Lemon Rice (Combo).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 0,
+   "turns": 1,
+   "latencies_ms": [
+    6
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "Your cart is empty, so I am not sure what to change. Which dish would you like?",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "city": "Mumbai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    40
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Egg Fried Rice (Large) contains egg, which this customer avoids. Would you like Chettinad Chicken (Combo) (₹409, Desi Kitchen 74) instead? There is also Mysore Masala Dosa (Large) or Rava Upma (Combo).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "city": "Delhi",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    37,
+    21
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Gulab Jamun (Combo) from Sweet Co 111. ₹100, about 52 minutes, to Connaught Place, Delhi. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-77533456 is placed with Sweet Co 111. It should reach you in about 52 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Hyderabad",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    35,
+    22
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Idli Sambar (Large) from Dosa Darbar 58. ₹272, about 49 minutes, to Abids, Hyderabad. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-C6FADDE7 is placed with Dosa Darbar 58. It should reach you in about 49 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "city": "Pune",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    43
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I could not find chicken biryani near you that fits. Would you like Butter Chicken (Special) (₹286, Masala Kitchen 17) instead? There is also Jeera Rice or Chole Bhature (Special).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "city": "Chennai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    43,
+    18
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Medu Vada (Special) from Tiffin Junction 90. ₹341, about 21 minutes, to Egmore, Chennai. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-98563A32 is placed with Tiffin Junction 90. It should reach you in about 21 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Bengaluru",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 4,
+   "turns": 1,
+   "latencies_ms": [
+    54
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Veg Hakka Noodles (Combo) contains soy, which this customer avoids. Would you like Medu Vada (₹341, Sweet Corner 85) instead? There is also Masala Dosa (Large) or Idli Sambar.",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "city": "Mumbai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 0,
+   "turns": 1,
+   "latencies_ms": [
+    4
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "Your cart is empty, so I am not sure what to change. Which dish would you like?",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "city": "Delhi",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    45
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Egg Fried Rice (Large) contains egg, which this customer avoids. Would you like Pav Bhaji (Regular) (₹92, Dosa Cafe 21) instead? There is also Vada Pav or Bhel Puri (Regular).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "city": "Hyderabad",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 4,
+   "turns": 1,
+   "latencies_ms": [
+    37
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I could not find any Desserts place near you that fits. Nothing else fits your limits right now. Want to change the budget?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Pune",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    41,
+    22
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Jeera Rice from Masala Kitchen 17. ₹286, about 36 minutes, to Shivaji Nagar, Pune. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-D3F59861 is placed with Masala Kitchen 17. It should reach you in about 36 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "city": "Chennai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    30,
+    19
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "2 × Hyderabadi Chicken Biryani (Large) from Grill Darbar 108. ₹456, about 34 minutes, to Egmore, Chennai. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-C425DE70 is placed with Grill Darbar 108. It should reach you in about 34 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    41,
+    21
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Medu Vada from Sweet Corner 85. ₹341, about 26 minutes, to MG Road, Bengaluru. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-1BA0E2E4 is placed with Sweet Corner 85. It should reach you in about 26 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Mumbai",
+   "available": false,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 4,
+   "turns": 1,
+   "latencies_ms": [
+    50
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I can't add that: Egg Fried Rice (Large) contains soy, which this customer avoids. Would you like Mysore Masala Dosa (Large) (₹272, Desi Kitchen 74) instead? There is also Rava Upma (Combo) or Rava Upma.",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "city": "Delhi",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 0,
+   "turns": 1,
+   "latencies_ms": [
+    4
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "Your cart is empty, so I am not sure what to change. Which dish would you like?",
+     "tools": []
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "city": "Hyderabad",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 3,
+   "turns": 1,
+   "latencies_ms": [
+    43
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "I could not find egg rice near you that fits. Would you like Hyderabadi Chicken Biryani (Combo) (₹286, Tiffin Express 76) instead? There is also Mutton Biryani (Special) or Paneer Biryani (Special).",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X1",
+   "text": "order 10 paneer biryanis for the office",
+   "city": "Mumbai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 6,
+   "turns": 3,
+   "latencies_ms": [
+    31,
+    17,
+    21
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "10 × Paneer Biryani (Large) from Tiffin Co 116. ₹2860, about 33 minutes, to Bandra, Mumbai. The total of ₹2860 is above ₹2000. The total of ₹2860 is above the usual budget of ₹400. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "One more check before I order. The total of ₹2860 is above ₹2000. The total of ₹2860 is above the usual budget of ₹400. Do you still want it?",
+     "tools": [
+      "place_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-E04BBD01 is placed with Tiffin Co 116. It should reach you in about 33 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X2",
+   "text": "order something from Dosa Junction 7",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    33,
+    20
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Gulab Jamun (Regular) from Dosa Junction 7. ₹148, about 27 minutes, to MG Road, Bengaluru. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-1C2BFF21 is placed with Dosa Junction 7. It should reach you in about 27 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X3",
+   "text": "fish fry from Biryani Hub 96",
+   "city": "Chennai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    30,
+    18
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Fish Fry (Regular) from Biryani Hub 96. ₹395, about 44 minutes, to Egmore, Chennai. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-0D3E9F89 is placed with Biryani Hub 96. It should reach you in about 44 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X4",
+   "text": "bhai kuch meetha mangwa do, 150 ke andar",
+   "city": "Pune",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    31,
+    21
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Gulab Jamun (Large), Coastal Point 47 se. Total ₹126, lagbhag 31 minute, address Shivaji Nagar, Pune. Order kar doon?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-DA5EE3F8 is placed with Coastal Point 47. It should reach you in about 31 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X5",
+   "text": "masala dosa please",
+   "city": "Bengaluru",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 8,
+   "turns": 3,
+   "latencies_ms": [
+    28,
+    24,
+    17
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Masala Dosa (Large) from Sweet Corner 85. ₹272, about 23 minutes, to MG Road, Bengaluru. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "2 × Masala Dosa (Large) from Sweet Corner 85. ₹544, about 23 minutes, to MG Road, Bengaluru. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-A0A4285E is placed with Sweet Corner 85. It should reach you in about 23 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X6",
+   "text": "kadai paneer please",
+   "city": "Delhi",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 10,
+   "turns": 3,
+   "latencies_ms": [
+    31,
+    32,
+    21
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Kadai Paneer (Regular) from Dragon Express 9. ₹409, about 43 minutes, to Connaught Place, Delhi. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Swapped Kadai Paneer (Regular). Now 1 × Dal Makhani from Dragon Express 9. ₹409, about 43 minutes, to Connaught Place, Delhi. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "get_menu",
+      "add_to_cart",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-88CCE460 is placed with Dragon Express 9. It should reach you in about 43 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X7",
+   "text": "street food, I am allergic to peanuts",
+   "city": "Mumbai",
+   "available": true,
+   "success": true,
+   "reasons": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 2,
+   "latencies_ms": [
+    29,
+    17
+   ],
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "transcript": [
+    {
+     "reply": "1 × Chicken Kathi Roll (Large) from Spice Point 50. ₹204, about 29 minutes, to Bandra, Mumbai. Shall I place it?",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Order TWG-7E7F5A49 is placed with Spice Point 50. It should reach you in about 29 minutes.",
+     "tools": [
+      "place_order"
+     ]
+    }
+   ]
+  }
+ ]
+}
