@@ -81,6 +81,7 @@ Limit: over MCP the server cannot see the person. It can prove a preview happene
 - **Stateless MCP.** Any instance can answer any request, which suits serverless. It means no server-sent notifications and no elicitation.
 - **Bearer tokens, not OAuth.** The contract asks for them. Clients that only accept OAuth need a bridge such as `mcp-remote`.
 - **Descriptions are filtered, not labelled.** Some honest sentences could be lost. That is cheaper than one attack getting through.
+- **Models are given 12 seconds of silence, not more.** On the first live run Gemini 3.8 Flash accepted a request and sent nothing for 50 seconds, and the browser dropped the chat. Genie now starts with the faster Flash-Lite, moves on when a model goes quiet, and sends a keep-alive every 4 seconds.
 - **Backup mode.** If every model fails before the cart changes, a rules-only planner answers. If one fails after, Genie stops and says so, because running a second planner could repeat the change.
 - **`/api/eval/token` is public** because the tests need it. It is rate limited, and each token only opens its own empty account.
 
