@@ -116,7 +116,7 @@ export function Genie({ user, favourites, moment }: Props) {
       });
       if (spoken || aloud) speak(reply);
     } catch (e) {
-      edit((m) => ({ ...m, text: `${m.text ? `${m.text} ` : ''}${(e as Error).message || 'I could not reach the kitchen. Check your connection and send that again.'}` }));
+      edit((m) => ({ ...m, text: `${m.text ? `${m.text} ` : ''}${(!(e instanceof TypeError) && (e as Error).message) || 'I could not reach the kitchen. Check your connection and send that again.'}` }));
       refreshCart();
     } finally { busyRef.current = false; setBusy(false); }
   }
