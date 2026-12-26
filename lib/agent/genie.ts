@@ -18,12 +18,14 @@ export interface TurnOptions { emit?: (e: GenieEvent) => void; engine?: 'auto' |
 
 const MAX_STEPS = 10;
 const HISTORY = 40;
+/** A model that says nothing for this long is treated as down. Free-tier models sometimes accept a request and never answer. */
+const silenceLimit = () => Number(process.env.GENIE_SILENCE_MS) || 12_000;
 
 function defaultModels(): LanguageModel[] {
   const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!apiKey) return [];
   const google = createGoogleGenerativeAI({ apiKey });
-  return (process.env.GENIE_MODELS || 'gemini-3.8-flash,gemini-3.5-flash-lite').split(',').map((m) => google(m.trim()));
+  return (process.env.GENIE_MODELS || 'gemini-3.5-flash-lite,gemini-3.8-flash').split(',').map((m) => google(m.trim()));
 }
 const modelName = (m: LanguageModel) => (typeof m === 'string' ? m : m.modelId);
 
@@ -102,13 +104,17 @@ export async function runTurn(user: User, message: string, conversationId?: stri
 
     for (const candidate of options.engine === 'rules' ? [] : options.models ?? defaultModels()) {
       reply = '';
+      const watchdog = new AbortController();
+      let timer = setTimeout(() => watchdog.abort(), silenceLimit());
+      const heard = () => { clearTimeout(timer); timer = setTimeout(() => watchdog.abort(), silenceLimit()); };
       try {
         emit({ type: 'engine', engine: 'llm', model: modelName(candidate) });
         const result = streamText({
           model: candidate, instructions: systemPrompt(user, state, favs, ambiguous), messages: history, tools,
-          stopWhen: isStepCount(MAX_STEPS), maxRetries: 1, temperature: 0.2, abortSignal: AbortSignal.timeout(50_000), onError: () => {},
+          stopWhen: isStepCount(MAX_STEPS), maxRetries: 1, temperature: 0.2, abortSignal: AbortSignal.any([watchdog.signal, AbortSignal.timeout(silenceLimit() * 4)]), onError: () => {},
         });
         for await (const part of result.stream) {
+          heard();
           if (part.type === 'text-delta') { reply += part.text; emit({ type: 'text', text: part.text }); }
           else if (part.type === 'finish-step') { usage.input += part.usage.inputTokens ?? 0; usage.output += part.usage.outputTokens ?? 0; }
           else if (part.type === 'error') throw part.error;
@@ -128,6 +134,8 @@ export async function runTurn(user: User, message: string, conversationId?: stri
           engine = 'llm'; model = modelName(candidate); added = [{ role: 'assistant', content: reply }];
           break;
         }
+      } finally {
+        clearTimeout(timer);
       }
     }
     if (!added.length) {
