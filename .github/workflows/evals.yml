@@ -1,0 +1,29 @@
+# Runs the LLM evals with the GEMINI_API_KEY repository secret and commits the numbers to the README.
+name: LLM evals
+on:
+  workflow_dispatch:
+    inputs:
+      model: { description: Gemini model id, default: gemini-3.8-flash }
+      rpm: { description: Model calls per minute (free tier is low), default: '8' }
+permissions: { contents: write }
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run eval -- --engine llm --model "$MODEL" --rpm "$RPM"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          RPM: ${{ inputs.rpm }}
+      - uses: actions/upload-artifact@v4
+        with: { name: evals, path: evals/ }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evals README.md
+          git commit -m "Record LLM eval results" && git push || echo "nothing new"
