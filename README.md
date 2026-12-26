@@ -95,7 +95,19 @@ REST API: `/api/restaurants`, `/api/restaurants/:id`, `/api/cart`, `/api/cart/it
 ### With the language model
 
 <!-- eval:llm -->
-Not run yet. Start the "LLM evals" workflow in the Actions tab, or run `npm run eval -- --engine llm --rpm 8`.
+| Measure | Result |
+| --- | --- |
+| Model | gemini-3.5-flash-lite |
+| Run on | 2026-12-26 |
+| Sample intents passed | 39/40 |
+| Extra intents passed | 7/7 |
+| Constraint violations | 0 |
+| Average tool calls per intent | 3.8 |
+| Latency per turn, median and p95 | 2.8 s, 9.2 s |
+| Cost per intent at paid list price | $0.00604 |
+
+Failures:
+  - 39 "make it two" (Delhi): did not ask a question
 <!-- /eval -->
 
 ### Baseline: rules only, no language model
