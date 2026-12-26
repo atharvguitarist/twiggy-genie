@@ -16,6 +16,8 @@ export const POST = authed(async (user, req) => {
   const stream = new ReadableStream({
     async start(controller) {
       const send = (e: GenieEvent | { type: 'done'; conversation_id: string }) => { try { controller.enqueue(encoder.encode(`data: ${JSON.stringify(e)}\n\n`)); } catch { /* the browser left; finish the turn anyway */ } };
+      // Browsers and proxies drop a stream that stays silent, and a model may think for a while.
+      const pulse = setInterval(() => { try { controller.enqueue(encoder.encode(': still here\n\n')); } catch { clearInterval(pulse); } }, 4000);
       try {
         const turn = await runTurn(user, message, conversation_id || undefined, { emit: send });
         send({ type: 'done', conversation_id: turn.conversationId });
@@ -23,6 +25,7 @@ export const POST = authed(async (user, req) => {
         if (!(e instanceof DomainError)) console.error(e);
         send({ type: 'error', message: e instanceof DomainError ? e.message : 'Something went wrong. Your cart is safe; try again.' });
       }
+      clearInterval(pulse);
       try { controller.close(); } catch { /* already closed */ }
     },
   });
