@@ -14,7 +14,8 @@ export interface Db extends Queryable {
 
 async function connectPostgres(url: string): Promise<Db> {
   const { default: pg } = await import('pg');
-  const pool = new pg.Pool({ connectionString: url, max: 5, idleTimeoutMillis: 10_000 });
+  // Neon's snippet says sslmode=require. Ask for full certificate checks, which is what pg already does and will stop assuming.
+  const pool = new pg.Pool({ connectionString: url.replace(/sslmode=(require|prefer|verify-ca)\b/, 'sslmode=verify-full'), max: 5, idleTimeoutMillis: 10_000 });
   pool.on('error', (e) => console.error('idle postgres client error', e.message));
   return {
     query: async (sql, params) => (await pool.query(sql, params as never[])).rows as never,
