@@ -86,6 +86,13 @@ describe('Genie with a misbehaving model', () => {
     await runTurn(u, 'yes', t.conversationId, { models: [scripted([{ tool: 'place_order', args: lastConfirmation }, { say: 'Placed.' }])] });
     expect(await listOrders(u)).toHaveLength(1);
   });
+  it('gives up on a model that never answers', async () => {
+    const silent = new MockLanguageModelV4({ doStream: ({ abortSignal }) => new Promise((_, reject) => abortSignal!.addEventListener('abort', () => reject(new Error('aborted')))) });
+    const started = Date.now();
+    const t = await runTurn(await person(), 'chinese food', undefined, { models: [silent] });
+    expect(t.engine).toBe('rules');
+    expect(Date.now() - started).toBeLessThan(5_000);
+  });
   it('falls back to rules when the model is down', async () => {
     const down = new MockLanguageModelV4({ doStream: async () => { throw new Error('429 quota'); } });
     const t = await runTurn(await person(), 'chinese food for two', undefined, { models: [down] });
