@@ -8,10 +8,11 @@ import { code, dishWhere, person } from './helpers';
 
 describe('accounts', () => {
   it('signs up, logs in and rejects a wrong password', async () => {
-    await signUp('A@Example.com ', 'long-enough', { diet: 'veg' });
-    expect((await logIn('a@example.com', 'long-enough')).diet).toBe('veg');
-    expect(await code(logIn('a@example.com', 'nope'))).toBe('BAD_LOGIN');
-    expect(await code(signUp('a@example.com', 'long-enough', { diet: 'veg' }))).toBe('EMAIL_TAKEN');
+    const email = `a${Date.now()}@example.com`;
+    await signUp(`${email.toUpperCase()} `, 'long-enough', { diet: 'veg' });
+    expect((await logIn(email, 'long-enough')).diet).toBe('veg');
+    expect(await code(logIn(email, 'nope'))).toBe('BAD_LOGIN');
+    expect(await code(signUp(email, 'long-enough', { diet: 'veg' }))).toBe('EMAIL_TAKEN');
   });
   it('stores only a hash of a token', async () => {
     const u = await person();
