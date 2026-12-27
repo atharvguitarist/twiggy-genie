@@ -110,6 +110,8 @@ Failures:
   - 39 "make it two" (Delhi): did not ask a question
 <!-- /eval -->
 
+**What the first LLM run (27 December) showed.** It passed 39 of 40, but the transcripts told us more than the score. Gemini broke off mid-sentence in 4 of the 47 conversations (8, 36, 38 and 39) and only 39 was marked as a failure. Now Genie starts the reply again with the next model if nothing has changed, or finishes it in code from the last tool result if the cart has. The eval counts how often code had to step in.
+
 ### Baseline: rules only, no language model
 
 This is Genie's backup mode. It was written with these intents in view, so read its score as "the plumbing and guardrails work", not as a measure of understanding.
@@ -140,5 +142,3 @@ Intent 15, "chicken biryani for two" in Delhi, put two chicken rolls in the cart
 | Architecture, backend, MCP server, agent, UI, tests, evals and docs | Written with Claude (Anthropic) from the challenge brief, in an agentic coding session on 27 December 2026 |
 | Testing | Claude ran the tests, evals, MCP Inspector and browser checks during that session, and fixed what they found |
 | At run time | Genie calls Google Gemini |
-
-_Atharv: add what you reviewed, changed or decided yourself, before submitting._
