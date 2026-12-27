@@ -93,6 +93,32 @@ describe('Genie with a misbehaving model', () => {
     expect(t.engine).toBe('rules');
     expect(Date.now() - started).toBeLessThan(5_000);
   });
+  it('starts over when a model breaks off mid-sentence, unless the cart already changed', async () => {
+    const usual = (parts: any[]) => new MockLanguageModelV4({ doStream: async () => ({ stream: new ReadableStream({ start(c) { [{ type: 'stream-start', warnings: [] }, ...parts, { type: 'error', error: new Error('connection reset') }].forEach((p) => c.enqueue(p)); c.close(); } }) }) });
+    const cutOff = usual([{ type: 'text-start', id: 't' }, { type: 'text-delta', id: 't', delta: 'What would you like two of, maybe a couple' }]);
+    const t = await runTurn(await person(), 'make it two', undefined, { models: [cutOff, scripted([{ say: 'Two of what?' }])] });
+    expect(t).toMatchObject({ engine: 'llm', text: 'Two of what?' });
+    const u = await person();
+    const d = await dishWhere('d.price < 400');
+    let step = 0;
+    const adds = scripted([{ tool: 'add_to_cart', args: () => ({ dish_id: d.id }) }]);
+    const breaksAfterAdding = new MockLanguageModelV4({ doStream: (o) => (step++ ? cutOff.doStream(o) : adds.doStream(o)) });
+    const after = await runTurn(u, 'masala dosa', undefined, { models: [breaksAfterAdding, scripted([{ tool: 'add_to_cart', args: () => ({ dish_id: d.id }) }, { say: 'Added.' }])] });
+    expect(after).toMatchObject({ interrupted: true, text: expect.stringContaining('lost my connection') });
+    expect((await viewCart(u)).item_count).toBe(1);
+  });
+  it('finishes the bill itself when the model breaks off after the preview', async () => {
+    const u = await person();
+    const d = await dishWhere('d.price < 400');
+    let step = 0;
+    const works = scripted([{ tool: 'add_to_cart', args: () => ({ dish_id: d.id }) }, { tool: 'preview_order', args: () => ({}) }]);
+    const model = new MockLanguageModelV4({ doStream: (o) => { if (step++ < 2) return works.doStream(o); throw new Error('connection reset'); } });
+    const t = await runTurn(u, 'masala dosa', undefined, { models: [model] });
+    expect(t.text).toContain(`₹${d.price}`);
+    expect(t.text).toMatch(/Shall I place it\?$/);
+    await runTurn(u, 'yes', t.conversationId, { models: [scripted([{ tool: 'place_order', args: () => ({ confirmation_id: t.state.pending!.id }) }, { say: 'Placed.' }])] });
+    expect(await listOrders(u)).toHaveLength(1);
+  });
   it('falls back to rules when the model is down', async () => {
     const down = new MockLanguageModelV4({ doStream: async () => { throw new Error('429 quota'); } });
     const t = await runTurn(await person(), 'chinese food for two', undefined, { models: [down] });
