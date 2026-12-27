@@ -138,7 +138,7 @@ async function run(i: Intent) {
   if (fellBack) fail.push('model unavailable, backup mode answered');
   return {
     id: i.id, text: i.text, city: i.profile.city, available, success: !fail.length && !bad.size, reasons: fail, violations: [...bad],
-    tool_calls: turns.reduce((n, t) => n + t.toolCalls.length, 0), turns: turns.length, latencies_ms: times,
+    interrupted: turns.filter((t) => t.interrupted).length, tool_calls: turns.reduce((n, t) => n + t.toolCalls.length, 0), turns: turns.length, latencies_ms: times,
     input_tokens: turns.reduce((n, t) => n + t.usage.input, 0), output_tokens: turns.reduce((n, t) => n + t.usage.output, 0),
     transcript: turns.map((t) => ({ reply: t.text, tools: t.toolCalls.map((c) => c.name + (c.ok ? '' : ` (${c.code})`)) })),
   };
@@ -146,7 +146,7 @@ async function run(i: Intent) {
 
 const results: Awaited<ReturnType<typeof run>>[] = [];
 for (const i of intents) {
-  const r = await run(i).catch((e) => ({ id: i.id, text: i.text, city: i.profile.city, available: true, success: false, reasons: [`crashed: ${e.message}`], violations: [], tool_calls: 0, turns: 0, latencies_ms: [], input_tokens: 0, output_tokens: 0, transcript: [] }));
+  const r = await run(i).catch((e) => ({ id: i.id, text: i.text, city: i.profile.city, available: true, success: false, reasons: [`crashed: ${e.message}`], violations: [], interrupted: 0, tool_calls: 0, turns: 0, latencies_ms: [], input_tokens: 0, output_tokens: 0, transcript: [] }));
   results.push(r);
   console.log(`${r.success ? 'pass' : 'FAIL'}  ${String(r.id).padEnd(3)} ${r.text.slice(0, 60)}${r.success ? '' : `  → ${[...r.reasons, ...r.violations].join('; ')}`}`);
 }
@@ -160,7 +160,7 @@ const given = results.filter((r) => typeof r.id === 'number');
 const summary = {
   engine, model: engine === 'llm' ? modelId : 'none', date: new Date().toISOString().slice(0, 10), intents: results.length,
   sample_success: `${given.filter((r) => r.success).length}/${given.length}`, extra_success: `${results.filter((r) => typeof r.id !== 'number' && r.success).length}/${results.length - given.length}`,
-  constraint_violations: results.reduce((n, r) => n + r.violations.length, 0), avg_tool_calls: +mean((r) => r.tool_calls).toFixed(1),
+  constraint_violations: results.reduce((n, r) => n + r.violations.length, 0), replies_finished_by_code: results.reduce((n, r) => n + r.interrupted, 0), avg_tool_calls: +mean((r) => r.tool_calls).toFixed(1),
   latency_p50_ms: pct(times, 0.5), latency_p95_ms: pct(times, 0.95), total_cost_usd: +cost.toFixed(4), cost_per_intent_usd: +(cost / results.length).toFixed(5),
 };
 mkdirSync('evals', { recursive: true });
@@ -173,6 +173,7 @@ if (!only.length && !arg('limit')) {
   const block = [
     '| Measure | Result |', '| --- | --- |', `| Model | ${summary.model === 'none' ? 'none (rules only)' : summary.model} |`, `| Run on | ${summary.date} |`,
     `| Sample intents passed | ${summary.sample_success} |`, `| Extra intents passed | ${summary.extra_success} |`, `| Constraint violations | ${summary.constraint_violations} |`,
+    `| Replies the model broke off, finished by code | ${summary.replies_finished_by_code} |`,
     `| Average tool calls per intent | ${summary.avg_tool_calls} |`, `| Latency per turn, median and p95 | ${seconds(summary.latency_p50_ms)}, ${seconds(summary.latency_p95_ms)} |`,
     `| Cost per intent at paid list price | $${summary.cost_per_intent_usd} |`, '', failures.length ? `Failures:\n${failures.join('\n')}` : 'No failures in this run.',
   ].join('\n');
