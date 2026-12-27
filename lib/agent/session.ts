@@ -34,6 +34,8 @@ export interface ToolOutcome { ok: boolean; data: Record<string, any>; error?: {
 export class ToolSession {
   calls: { name: string; ok: boolean; code?: string }[] = [];
   sideEffects = false;
+  /** The latest step that worked, so Genie can finish its own sentence if the model drops out. */
+  last?: { name: string; data: Record<string, any> };
   private constructor(private client: Client, private state: GenieState, private reading: Reading, private emit: (e: GenieEvent) => void) {}
 
   static async open(user: User, state: GenieState, reading: Reading, emit: (e: GenieEvent) => void) {
@@ -86,7 +88,7 @@ export class ToolSession {
       if (outcome.ok && ['add_to_cart', 'place_order', 'cancel_order'].includes(name)) this.sideEffects = true;
     }
     this.calls.push({ name, ok: outcome.ok, code: outcome.error?.code });
-    if (outcome.ok) this.remember(name, outcome.data);
+    if (outcome.ok) { this.last = { name, data: outcome.data }; this.remember(name, outcome.data); }
     this.emit({ type: 'tool_end', id, name, ok: outcome.ok, result: outcome.data });
     return outcome;
   }
