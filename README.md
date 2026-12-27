@@ -98,16 +98,24 @@ REST API: `/api/restaurants`, `/api/restaurants/:id`, `/api/cart`, `/api/cart/it
 | Measure | Result |
 | --- | --- |
 | Model | gemini-3.5-flash-lite |
-| Run on | 2026-12-26 |
-| Sample intents passed | 39/40 |
-| Extra intents passed | 7/7 |
+| Run on | 2026-12-27 |
+| Sample intents passed | 34/40 |
+| Extra intents passed | 5/7 |
 | Constraint violations | 0 |
+| Replies the model broke off, finished by code | 0 |
 | Average tool calls per intent | 3.8 |
-| Latency per turn, median and p95 | 2.8 s, 9.2 s |
-| Cost per intent at paid list price | $0.00604 |
+| Latency per turn, median and p95 | 3.1 s, 10.3 s |
+| Cost per intent at paid list price | $0.00477 |
 
 Failures:
-  - 39 "make it two" (Delhi): did not ask a question
+  - 35 "a vegetarian dinner without dairy under 350" (Pune): model unavailable, backup mode answered
+  - 36 "chicken biryani for two" (Chennai): model unavailable, backup mode answered
+  - 37 "jain food, gluten free" (Bengaluru): model unavailable, backup mode answered
+  - 38 "chinese food, I am allergic to soy" (Mumbai): model unavailable, backup mode answered
+  - 39 "make it two" (Delhi): model unavailable, backup mode answered
+  - 40 "egg fried rice please" (Hyderabad): model unavailable, backup mode answered
+  - X1 "order 10 paneer biryanis for the office" (Mumbai): model unavailable, backup mode answered
+  - X3 "fish fry from Biryani Hub 96" (Chennai): model unavailable, backup mode answered
 <!-- /eval -->
 
 **What the first LLM run (27 December) showed.** It passed 39 of 40, but the transcripts told us more than the score. Gemini broke off mid-sentence in 4 of the 47 conversations (8, 36, 38 and 39) and only 39 was marked as a failure. Now Genie starts the reply again with the next model if nothing has changed, or finishes it in code from the last tool result if the cart has. The eval counts how often code had to step in.

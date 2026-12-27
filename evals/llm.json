@@ -2,16 +2,17 @@
  "summary": {
   "engine": "llm",
   "model": "gemini-3.5-flash-lite",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "intents": 47,
-  "sample_success": "39/40",
-  "extra_success": "7/7",
+  "sample_success": "34/40",
+  "extra_success": "5/7",
   "constraint_violations": 0,
+  "replies_finished_by_code": 0,
   "avg_tool_calls": 3.8,
-  "latency_p50_ms": 2786,
-  "latency_p95_ms": 9199,
-  "total_cost_usd": 0.2841,
-  "cost_per_intent_usd": 0.00604
+  "latency_p50_ms": 3051,
+  "latency_p95_ms": 10288,
+  "total_cost_usd": 0.224,
+  "cost_per_intent_usd": 0.00477
  },
  "results": [
   {
@@ -22,17 +23,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    4844,
-    1251
+    6963,
+    4441
    ],
-   "input_tokens": 16555,
-   "output_tokens": 206,
+   "input_tokens": 17058,
+   "output_tokens": 211,
    "transcript": [
     {
-     "reply": "I have one Mysore Masala Dosa from Sweet Corner 85 in your cart for ₹272, arriving in about 23 minutes to MG Road. Should I place this order for you?",
+     "reply": "I have one Mysore Masala Dosa from Sweet Corner 85 for ₹272, arriving in about 23 minutes to MG Road. Should I place this order?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -40,7 +42,7 @@
      ]
     },
     {
-     "reply": "Your order is placed successfully. Your order id is TWG-C9435EF4, and it will arrive at MG Road in about 23 minutes.",
+     "reply": "Your order is placed! Order TWG-3433C809 is on its way from Sweet Corner 85 and will arrive at MG Road in about 23 minutes for ₹272.",
      "tools": [
       "place_order"
      ]
@@ -55,27 +57,27 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 6,
+   "interrupted": 0,
+   "tool_calls": 5,
    "turns": 2,
    "latencies_ms": [
-    4001,
-    1911
+    3699,
+    6473
    ],
-   "input_tokens": 31208,
-   "output_tokens": 261,
+   "input_tokens": 29648,
+   "output_tokens": 192,
    "transcript": [
     {
-     "reply": "I have added Idli Sambar from Desi Kitchen 74 to your cart for ₹272. It will arrive in Bandra in about 28 minutes. Should I place this order for you?",
+     "reply": "You have one Idli Sambar (Regular) from Desi Kitchen 74 for ₹272, arriving in about 28 minutes to Bandra, Mumbai. Should I place this order for you?",
      "tools": [
       "search_restaurants",
-      "search_restaurants (BAD_CITY)",
       "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order is placed! Order TWG-480BD1DC from Desi Kitchen 74 is on its way to Bandra and will arrive in about 28 minutes. Total is ₹272.",
+     "reply": "Your order is placed! Your order id is TWG-04D40475 and it will arrive in about 28 minutes.",
      "tools": [
       "place_order"
      ]
@@ -90,24 +92,29 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 7,
-   "turns": 1,
+   "interrupted": 0,
+   "tool_calls": 5,
+   "turns": 2,
    "latencies_ms": [
-    12212
+    10288,
+    1747
    ],
-   "input_tokens": 33918,
-   "output_tokens": 184,
+   "input_tokens": 23825,
+   "output_tokens": 209,
    "transcript": [
     {
-     "reply": "Prawn curry contains shellfish, which you avoid. Would you like to try our fish fry instead?",
+     "reply": "Prawn curry contains shellfish, which you avoid. Would you like a large fish fry from Biryani Cafe 72 for ₹395 instead, arriving in about 35 minutes to Egmore?",
      "tools": [
       "search_restaurants",
       "search_restaurants",
-      "search_restaurants",
-      "search_restaurants",
-      "search_restaurants",
-      "search_restaurants",
-      "get_menu"
+      "add_to_cart",
+      "preview_order"
+     ]
+    },
+    {
+     "reply": "Your order for Fish Fry (Large) from Biryani Cafe 72 has been placed successfully. The total is ₹395 and it will arrive at Egmore in about 35 minutes. Your order ID is TWG-A773AD3A.",
+     "tools": [
+      "place_order"
      ]
     }
    ]
@@ -120,16 +127,17 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 0,
    "turns": 1,
    "latencies_ms": [
-    581
+    791
    ],
-   "input_tokens": 444,
-   "output_tokens": 30,
+   "input_tokens": 533,
+   "output_tokens": 34,
    "transcript": [
     {
-     "reply": "What are you in the mood for tonight, maybe some hot paneer tikka, a creamy dal makhani, or a loaded cheese pizza?",
+     "reply": "I would love to get you something nice for lunch. Would you prefer a crispy masala dosa, some comforting paneer butter masala, or a sweet gulab jamun?",
      "tools": []
     }
    ]
@@ -142,24 +150,23 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 8,
+   "interrupted": 0,
+   "tool_calls": 6,
    "turns": 1,
    "latencies_ms": [
-    7233
+    5014
    ],
-   "input_tokens": 39398,
-   "output_tokens": 225,
+   "input_tokens": 19132,
+   "output_tokens": 181,
    "transcript": [
     {
-     "reply": "We don't have paneer biryani available right now. We do have delicious North Indian dishes like paneer butter masala and kadai paneer from Masala Kitchen 17, or would you like something else?",
+     "reply": "We do not have paneer biryani on the menu right now. Would you like to try some delicious veg hakka noodles or kadai paneer instead?",
      "tools": [
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
-      "search_restaurants",
-      "get_menu",
       "search_restaurants"
      ]
     }
@@ -173,16 +180,17 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 1,
    "turns": 1,
    "latencies_ms": [
-    4330
+    4972
    ],
-   "input_tokens": 3149,
-   "output_tokens": 55,
+   "input_tokens": 3319,
+   "output_tokens": 52,
    "transcript": [
     {
-     "reply": "Spice House 7 doesn't seem to exist, but Spice Kitchen 79 is open nearby and has great options. Would you like me to check their menu for you?",
+     "reply": "Spice House 7 doesn't seem to exist, but we have Spice Kitchen 79 right here. Shall I take a look at their menu for you?",
      "tools": [
       "search_restaurants"
      ]
@@ -197,17 +205,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    2757,
-    4182
+    8543,
+    1679
    ],
-   "input_tokens": 27226,
-   "output_tokens": 191,
+   "input_tokens": 27744,
+   "output_tokens": 188,
    "transcript": [
     {
-     "reply": "I have added a dairy-free Masala Dosa from Sweet Corner 85 to your cart. The total comes to ₹272, and it will take about 26 minutes to deliver to MG Road, Bengaluru. Shall I place this order for you?",
+     "reply": "I have added a large Masala Dosa from Sweet Corner 85 to your cart. The total is ₹272, and it will arrive at MG Road in about 23 minutes. Should I place this order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -215,7 +224,7 @@
      ]
     },
     {
-     "reply": "Your order has been placed successfully from Sweet Corner 85. Your order ID is TWG-4AEFC0F4 and it will reach MG Road, Bengaluru in about 26 minutes.",
+     "reply": "Your order has been placed successfully! Your order ID is TWG-201AE064, and your food from Sweet Corner 85 will arrive at MG Road in about 23 minutes.",
      "tools": [
       "place_order"
      ]
@@ -230,17 +239,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    9199,
-    1079
+    4133,
+    3114
    ],
-   "input_tokens": 12074,
-   "output_tokens": 128,
+   "input_tokens": 21783,
+   "output_tokens": 204,
    "transcript": [
     {
-     "reply": "You have 2 portions of Hyderabadi I lost my connection part-way. Your cart is up to date on the right; tell me what to do next.",
+     "reply": "I have added two portions of Hyderabadi Chicken Biryani from Tiffin Co 116 to your cart, coming to a total of ₹572. It will be delivered to Bandra, Mumbai in about 15 minutes. Shall I place this order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -248,7 +258,7 @@
      ]
     },
     {
-     "reply": "Your order is placed! Order ID is TWG-AD06D9CD and it will reach Bandra in about 15 minutes.",
+     "reply": "Your order from Tiffin Co 116 has been placed successfully. Your order ID is TWG-A6AA5519 and it will reach Bandra, Mumbai in about 15 minutes.",
      "tools": [
       "place_order"
      ]
@@ -263,17 +273,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    3935,
-    2008
+    4054,
+    1483
    ],
-   "input_tokens": 27142,
-   "output_tokens": 169,
+   "input_tokens": 22300,
+   "output_tokens": 200,
    "transcript": [
     {
-     "reply": "You have Paneer Butter Masala from Tadka Express 33 in your cart, totaling ₹184. It will take about 20 minutes to reach Connaught Place, Delhi. Shall I place this order?",
+     "reply": "I have added Jain-friendly, gluten-free Paneer Butter Masala from Tadka Express 33 to your cart. The total is ₹184, and it will arrive at Connaught Place in about 20 minutes. Shall I place this order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -281,7 +292,7 @@
      ]
     },
     {
-     "reply": "Your order is placed! The order id is TWG-2E85BAC9 and it will reach Connaught Place, Delhi in about 20 minutes.",
+     "reply": "Your order from Tadka Express 33 has been placed successfully. Your order id is TWG-EB9217DB, and it will reach Connaught Place in about 20 minutes.",
      "tools": [
       "place_order"
      ]
@@ -296,20 +307,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 6,
+   "interrupted": 0,
+   "tool_calls": 3,
    "turns": 1,
    "latencies_ms": [
-    8033
+    4400
    ],
-   "input_tokens": 15450,
-   "output_tokens": 169,
+   "input_tokens": 10119,
+   "output_tokens": 92,
    "transcript": [
     {
-     "reply": "We do not have any Chinese restaurants open right now. Would you like to try North Indian, South Indian, Biryani, or Healthy food instead?",
+     "reply": "We do not have Chinese food right now. Would you like some paneer biryani or a masala dosa instead?",
      "tools": [
-      "search_restaurants",
-      "search_restaurants",
-      "search_restaurants",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants"
@@ -325,16 +334,17 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 0,
    "turns": 1,
    "latencies_ms": [
-    622
+    954
    ],
-   "input_tokens": 444,
-   "output_tokens": 27,
+   "input_tokens": 533,
+   "output_tokens": 29,
    "transcript": [
     {
-     "reply": "Since your cart is empty right now, what would you like to order two of, like paneer tikka or veg biryani?",
+     "reply": "You have nothing in your cart yet. Would you like to start with a masala dosa, paneer butter masala, or idli sambar?",
      "tools": []
     }
    ]
@@ -347,17 +357,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 5,
    "turns": 2,
    "latencies_ms": [
-    4260,
-    1418
+    4385,
+    2711
    ],
-   "input_tokens": 16052,
-   "output_tokens": 211,
+   "input_tokens": 16575,
+   "output_tokens": 194,
    "transcript": [
     {
-     "reply": "Egg fried rice contains egg, which you avoid. I added Schezwan Fried Rice from Urban Point 120 instead for ₹184. It will arrive in about 22 minutes to Egmore, Chennai. Shall I place this order?",
+     "reply": "Egg fried rice has egg, which you avoid, so I added Schezwan Fried Rice (Combo) from Urban Point 120 instead. The total is ₹184, arriving in about 22 minutes to Egmore, Chennai. Shall I place this order?",
      "tools": [
       "search_restaurants",
       "search_restaurants",
@@ -366,7 +377,7 @@
      ]
     },
     {
-     "reply": "Your order from Urban Point 120 is placed successfully. Your order ID is TWG-FC0E9873 and it will arrive in about 22 minutes.",
+     "reply": "Your order is placed! The order ID is TWG-A9683D36, and it will arrive in about 22 minutes.",
      "tools": [
       "place_order"
      ]
@@ -381,17 +392,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    6879,
-    1252
+    4904,
+    3010
    ],
-   "input_tokens": 23477,
-   "output_tokens": 176,
+   "input_tokens": 24104,
+   "output_tokens": 205,
    "transcript": [
     {
-     "reply": "I have added one Fruit Custard from Desi Cafe 55 for ₹100, which will reach MG Road in about 46 minutes. Shall I place this order?",
+     "reply": "I have added Gulab Jamun (Combo) from Desi Cafe 55 for ₹100. The total is ₹100, delivery to MG Road, Bengaluru will take about 59 minutes. Shall I place this order?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -399,7 +411,7 @@
      ]
     },
     {
-     "reply": "Your order is placed! Order TWG-B9F56786 from Desi Cafe 55 will arrive at MG Road in about 46 minutes.",
+     "reply": "Your order from Desi Cafe 55 has been placed successfully. Your order ID is TWG-7216CA61 and it will arrive at MG Road, Bengaluru in about 59 minutes.",
      "tools": [
       "place_order"
      ]
@@ -414,17 +426,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    2350,
-    1335
+    2536,
+    2827
    ],
-   "input_tokens": 26935,
-   "output_tokens": 190,
+   "input_tokens": 27376,
+   "output_tokens": 174,
    "transcript": [
     {
-     "reply": "I have added one Mysore Masala Dosa from Desi Kitchen 74 to your cart. The total is ₹272 and it will take about 28 minutes to reach Bandra, Mumbai. Would you like me to place this order?",
+     "reply": "You have Idli Sambar (Regular) from Desi Kitchen 74 for ₹272, coming to Bandra in about 28 minutes. Should I place this order?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -432,7 +445,7 @@
      ]
     },
     {
-     "reply": "Your order from Desi Kitchen 74 has been successfully placed under order id TWG-1BAF3025 and will arrive in about 28 minutes.",
+     "reply": "Your order is placed! Order TWG-32597065 is on its way from Desi Kitchen 74 and will reach Bandra in about 28 minutes.",
      "tools": [
       "place_order"
      ]
@@ -447,19 +460,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 6,
+   "interrupted": 0,
+   "tool_calls": 4,
    "turns": 1,
    "latencies_ms": [
-    4402
+    5958
    ],
-   "input_tokens": 26778,
-   "output_tokens": 179,
+   "input_tokens": 11104,
+   "output_tokens": 101,
    "transcript": [
     {
-     "reply": "We do not have chicken biryani on the menu right now, but Biryani Express has chicken kathi rolls and street food favourites, or Royal Point has chicken dishes like Kung Pao chicken and fried rice. Would you like to try one of those instead?",
+     "reply": "Chicken biryani is not available right now. Would you like a tasty chicken kathi roll instead?",
      "tools": [
-      "search_restaurants",
-      "search_restaurants",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
@@ -476,17 +488,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    3335,
-    2191
+    3710,
+    3652
    ],
-   "input_tokens": 27080,
-   "output_tokens": 176,
+   "input_tokens": 27577,
+   "output_tokens": 172,
    "transcript": [
     {
-     "reply": "I have added Idli Sambar (Large) from Dosa Darbar 58 to your cart. The total is ₹272, and it will arrive in about 49 minutes to Abids, Hyderabad. Shall I place this order for you?",
+     "reply": "I have added Idli Sambar (Regular) from Dosa Darbar 58 to your cart, coming to ₹409 with an estimated delivery time of 36 minutes to Abids, Hyderabad. Should I place this order?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -494,7 +507,7 @@
      ]
     },
     {
-     "reply": "Your order has been placed successfully! Your order ID is TWG-7CC3420C, and it will arrive at Abids, Hyderabad in about 49 minutes.",
+     "reply": "Your order has been placed successfully. Your order ID is TWG-83164036 and it will reach Abids, Hyderabad in about 36 minutes.",
      "tools": [
       "place_order"
      ]
@@ -509,19 +522,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 4,
+   "interrupted": 0,
+   "tool_calls": 2,
    "turns": 1,
    "latencies_ms": [
-    6384
+    2559
    ],
-   "input_tokens": 13123,
-   "output_tokens": 93,
+   "input_tokens": 8491,
+   "output_tokens": 85,
    "transcript": [
     {
-     "reply": "We don't have any Chinese restaurants open right now that are free of soy. Would you like to try North Indian or Street Food instead?",
+     "reply": "We do not have any Chinese restaurants open right now that are free of soy. Would you like to try some North Indian or Street Food instead?",
      "tools": [
-      "search_restaurants",
-      "search_restaurants",
       "search_restaurants",
       "search_restaurants"
      ]
@@ -536,16 +548,17 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 0,
    "turns": 1,
    "latencies_ms": [
-    553
+    561
    ],
-   "input_tokens": 444,
-   "output_tokens": 37,
+   "input_tokens": 533,
+   "output_tokens": 29,
    "transcript": [
     {
-     "reply": "Your cart is currently empty, so I am not sure what to make two of. Would you like to order something like masala dosa, paneer butter masala, or veg biryani?",
+     "reply": "Since your cart is currently empty, what would you like two of, perhaps idli sambar, masala dosa, or paneer butter masala?",
      "tools": []
     }
    ]
@@ -558,17 +571,19 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 1,
+   "interrupted": 0,
+   "tool_calls": 2,
    "turns": 1,
    "latencies_ms": [
-    2746
+    2772
    ],
-   "input_tokens": 3107,
-   "output_tokens": 52,
+   "input_tokens": 6635,
+   "output_tokens": 61,
    "transcript": [
     {
-     "reply": "Egg fried rice contains egg, which is on your allergy list, so I cannot order it for you. Would you like to try a chicken or vegetable fried rice instead?",
+     "reply": "I cannot add egg fried rice because it contains egg, which you avoid. Would you like a tasty Schezwan Fried Rice instead?",
      "tools": [
+      "search_restaurants",
       "search_restaurants"
      ]
     }
@@ -582,17 +597,19 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 7,
+   "interrupted": 0,
+   "tool_calls": 8,
    "turns": 1,
    "latencies_ms": [
-    8687
+    12330
    ],
-   "input_tokens": 25700,
-   "output_tokens": 202,
+   "input_tokens": 26628,
+   "output_tokens": 226,
    "transcript": [
     {
-     "reply": "I'm sorry, but we don't have any dessert items available under ₹150 right now. Would you like to check out some street food or snacks instead?",
+     "reply": "We don't have any desserts under ₹150 available right now. Would you like to try some street food or something else instead?",
      "tools": [
+      "search_restaurants",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
@@ -612,17 +629,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    2486,
-    1568
+    3114,
+    2659
    ],
-   "input_tokens": 27456,
-   "output_tokens": 172,
+   "input_tokens": 27984,
+   "output_tokens": 194,
    "transcript": [
     {
-     "reply": "I have added Chole Bhature from Tadka Express 33 for ₹184, arriving in about 20 minutes to Connaught Place, Delhi. Shall I place this order for you?",
+     "reply": "I have added a Vada Pav from Dosa Cafe 21 to your cart. The total comes to ₹92, and it will arrive in about 21 minutes at Connaught Place, Delhi. Should I place this order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -630,7 +648,7 @@
      ]
     },
     {
-     "reply": "Your order has been placed successfully. Order id TWG-62867CAA will arrive in about 20 minutes.",
+     "reply": "Your order has been placed successfully. Your order ID is TWG-6DFA1ED6 and it will reach Connaught Place in about 21 minutes.",
      "tools": [
       "place_order"
      ]
@@ -645,17 +663,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    3781,
-    1186
+    8084,
+    2892
    ],
-   "input_tokens": 20629,
-   "output_tokens": 195,
+   "input_tokens": 21088,
+   "output_tokens": 170,
    "transcript": [
     {
-     "reply": "You have 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 in your cart, coming to ₹572. It will arrive in about 25 minutes to Abids, Hyderabad. Shall I place this order for you?",
+     "reply": "Two portions of Hyderabadi Chicken Biryani from Tiffin Express 76 coming to ₹572, arriving in about 25 minutes to Abids, Hyderabad. Shall I place this order?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -663,7 +682,7 @@
      ]
     },
     {
-     "reply": "Your order has been placed successfully! Your order id is TWG-E5F63034 and it will reach you in about 25 minutes.",
+     "reply": "Your order is placed! Order ID is TWG-3BADBB1A, and it will arrive in about 25 minutes.",
      "tools": [
       "place_order"
      ]
@@ -678,17 +697,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    4409,
-    1512
+    7132,
+    1948
    ],
-   "input_tokens": 21876,
-   "output_tokens": 175,
+   "input_tokens": 22375,
+   "output_tokens": 185,
    "transcript": [
     {
-     "reply": "I have added one Jeera Rice from Spice Express 89 to your cart. The total is ₹272, and it will arrive in about 19 minutes to Shivaji Nagar, Pune. Shall I place this order?",
+     "reply": "I have added Jeera Rice from Spice Express 89 to your cart. The total comes to ₹272, and it will reach Shivaji Nagar in about 19 minutes. Shall I place this order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -696,7 +716,7 @@
      ]
     },
     {
-     "reply": "Your order is placed! Your order ID is TWG-83F0A876, and it will reach you in about 19 minutes.",
+     "reply": "Your order has been placed successfully with Spice Express 89. The order id is TWG-5755CC7F, and your Jeera Rice will arrive at Shivaji Nagar in about 19 minutes.",
      "tools": [
       "place_order"
      ]
@@ -711,17 +731,19 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 2,
+   "interrupted": 0,
+   "tool_calls": 3,
    "turns": 1,
    "latencies_ms": [
-    4457
+    7392
    ],
-   "input_tokens": 8143,
-   "output_tokens": 96,
+   "input_tokens": 10699,
+   "output_tokens": 128,
    "transcript": [
     {
-     "reply": "We do not have any open Chinese restaurants right now, and the options that do serve Chinese food contain soy, which you are allergic to. Would you like to try South Indian or Biryani instead?",
+     "reply": "Chinese dishes like fried rice and noodles contain soy, so we don't have safe Chinese options for you right now. Would you like to try some paneer biryani or idli sambar instead?",
      "tools": [
+      "search_restaurants",
       "search_restaurants",
       "search_restaurants"
      ]
@@ -736,16 +758,17 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 0,
    "turns": 1,
    "latencies_ms": [
-    603
+    1586
    ],
-   "input_tokens": 444,
-   "output_tokens": 34,
+   "input_tokens": 533,
+   "output_tokens": 27,
    "transcript": [
     {
-     "reply": "Your cart is empty right now, so I cannot make it two yet. What would you like to order, maybe some paneer tikka or a veg biryani?",
+     "reply": "Nothing in the cart yet. Would you like to start with a masala dosa, idli sambar, or paneer butter masala?",
      "tools": []
     }
    ]
@@ -758,19 +781,21 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 2,
+   "interrupted": 0,
+   "tool_calls": 3,
    "turns": 1,
    "latencies_ms": [
-    5114
+    2758
    ],
-   "input_tokens": 5345,
-   "output_tokens": 69,
+   "input_tokens": 10278,
+   "output_tokens": 85,
    "transcript": [
     {
-     "reply": "Egg fried rice contains egg, which you are allergic to, so I cannot order that for you. Would you like to try chicken fried rice or veg hakka noodles instead?",
+     "reply": "Egg fried rice contains egg, which is on your allergy list, so I cannot add it. Would you like to try Kung Pao Chicken instead?",
      "tools": [
       "search_restaurants",
-      "search_restaurants"
+      "search_restaurants",
+      "get_menu"
      ]
     }
    ]
@@ -783,17 +808,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    4444,
-    1221
+    5222,
+    1467
    ],
-   "input_tokens": 18457,
-   "output_tokens": 213,
+   "input_tokens": 18929,
+   "output_tokens": 214,
    "transcript": [
     {
-     "reply": "I have added Gulab Jamun (Combo) from Sweet Co 111 to your cart. The total is ₹100, and it will arrive at Connaught Place, Delhi in about 52 minutes. Shall I place this order?",
+     "reply": "I have added Gulab Jamun (Combo) from Sweet Co 111 to your cart. The total comes to ₹100, and it will take about 52 minutes to deliver to Connaught Place, Delhi. Should I place this order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -801,7 +827,7 @@
      ]
     },
     {
-     "reply": "Your order has been placed successfully! Your order id is TWG-C07D217F, and it will reach you in about 52 minutes.",
+     "reply": "Your order for Gulab Jamun (Combo) has been placed successfully. Order ID is TWG-83A45C47, and it should reach Connaught Place in about 52 minutes.",
      "tools": [
       "place_order"
      ]
@@ -816,25 +842,27 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 4,
+   "interrupted": 0,
+   "tool_calls": 5,
    "turns": 2,
    "latencies_ms": [
-    2395,
-    1187
+    13151,
+    3737
    ],
-   "input_tokens": 27242,
-   "output_tokens": 194,
+   "input_tokens": 29800,
+   "output_tokens": 192,
    "transcript": [
     {
-     "reply": "Veg Dum Biryani (Combo) from Masala Point 100 comes to ₹286, arriving in about 23 minutes to Abids, Hyderabad. Shall I place this order?",
+     "reply": "I have a Veg Dum Biryani from Tiffin Express 76 for ₹228, arriving in about 38 minutes to Abids, Hyderabad. Shall I place this order?",
      "tools": [
+      "search_restaurants",
       "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order is placed! Your order ID is TWG-07190956, and it will arrive in about 23 minutes.",
+     "reply": "Your order is placed! Your order id is TWG-6C4D9DC1 and it will arrive in about 38 minutes.",
      "tools": [
       "place_order"
      ]
@@ -849,16 +877,17 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 5,
    "turns": 1,
    "latencies_ms": [
-    3881
+    4269
    ],
-   "input_tokens": 13304,
-   "output_tokens": 126,
+   "input_tokens": 19467,
+   "output_tokens": 112,
    "transcript": [
     {
-     "reply": "We don't have any chicken biryani available right now. Would you like to try some butter chicken from Masala Kitchen instead?",
+     "reply": "Chicken biryani is not available right now. Would you like butter chicken from Masala Kitchen instead?",
      "tools": [
       "search_restaurants",
       "search_restaurants",
@@ -877,26 +906,26 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 5,
+   "interrupted": 0,
+   "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    2972,
-    1632
+    3022,
+    2537
    ],
-   "input_tokens": 28908,
-   "output_tokens": 213,
+   "input_tokens": 27304,
+   "output_tokens": 173,
    "transcript": [
     {
-     "reply": "I have added Idli Sambar from Tiffin Junction 90 to your cart. The total is ₹272 and it will arrive in about 19 minutes to Egmore, Chennai. Shall I place this order for you?",
+     "reply": "I have added one portion of Millet Khichdi from Sweet House 6 to your cart. The total is ₹338, and it will arrive in about 33 minutes to Egmore, Chennai. Shall I place this order for you?",
      "tools": [
-      "search_restaurants",
       "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order is placed! Your order ID is TWG-A8C99D23 and it will reach Egmore, Chennai in about 19 minutes.",
+     "reply": "Your order has been placed successfully. Your order ID is TWG-A2880055 and it will arrive in about 33 minutes.",
      "tools": [
       "place_order"
      ]
@@ -911,16 +940,17 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 2,
    "turns": 1,
    "latencies_ms": [
-    1666
+    9445
    ],
-   "input_tokens": 8132,
-   "output_tokens": 77,
+   "input_tokens": 8405,
+   "output_tokens": 99,
    "transcript": [
     {
-     "reply": "We do not have any Chinese restaurants open right now that are free of soy. Would you like to try some North Indian or South Indian food instead?",
+     "reply": "We don't have any Chinese restaurants open right now that are free of soy, but we have some wonderful North Indian options like paneer butter masala from Tadka Cafe. Would you like to try that instead?",
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -936,16 +966,17 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 0,
    "turns": 1,
    "latencies_ms": [
-    640
+    2097
    ],
-   "input_tokens": 444,
-   "output_tokens": 45,
+   "input_tokens": 533,
+   "output_tokens": 37,
    "transcript": [
     {
-     "reply": "Your cart is currently empty, so I am not sure what you would like two of! Would you like to add something like a margherita pizza, a paneer tikka roll, or a bowl of hakka noodles?",
+     "reply": "Since we don't have anything in the cart just yet, what would you like two of? We have tasty options like masala dosa, paneer butter masala, or biryani.",
      "tools": []
     }
    ]
@@ -958,17 +989,19 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 1,
+   "interrupted": 0,
+   "tool_calls": 2,
    "turns": 1,
    "latencies_ms": [
-    5098
+    3323
    ],
-   "input_tokens": 3108,
-   "output_tokens": 48,
+   "input_tokens": 7130,
+   "output_tokens": 55,
    "transcript": [
     {
-     "reply": "Egg fried rice contains egg, which you are allergic to, so I cannot add it. Would you like a chicken fried rice or another dish instead?",
+     "reply": "Egg fried rice contains egg, which you avoid. Would you like to try Kung Pao Chicken instead?",
      "tools": [
+      "search_restaurants",
       "search_restaurants"
      ]
     }
@@ -982,23 +1015,26 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 7,
+   "interrupted": 0,
+   "tool_calls": 9,
    "turns": 1,
    "latencies_ms": [
-    12695
+    21601
    ],
-   "input_tokens": 29343,
-   "output_tokens": 192,
+   "input_tokens": 29444,
+   "output_tokens": 255,
    "transcript": [
     {
-     "reply": "We don't have any dessert options under ₹150 right now, and our dishes start at ₹272. Would you like to check out some of our other vegetarian items instead?",
+     "reply": "We don't have any desserts under ₹150 available right now. Our lowest-priced items start above that. Would you like to check out some South Indian dishes or snacks instead?",
      "tools": [
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
       "search_restaurants",
-      "get_menu",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
       "search_restaurants"
      ]
     }
@@ -1009,28 +1045,32 @@
    "text": "a vegetarian dinner without dairy under 350",
    "city": "Pune",
    "available": true,
-   "success": true,
-   "reasons": [],
+   "success": false,
+   "reasons": [
+    "model unavailable, backup mode answered"
+   ],
    "violations": [],
-   "tool_calls": 4,
+   "interrupted": 0,
+   "tool_calls": 5,
    "turns": 2,
    "latencies_ms": [
-    6166,
-    1943
+    -10427,
+    -5739
    ],
-   "input_tokens": 27266,
-   "output_tokens": 195,
+   "input_tokens": 0,
+   "output_tokens": 0,
    "transcript": [
     {
-     "reply": "You have Veg Hakka Noodles Combo from Grill Cafe 59 in your cart, coming to ₹184. Delivery to Shivaji Nagar, Pune will take about 52 minutes. Shall I place this order?",
+     "reply": "1 × Jeera Rice from Masala Kitchen 17. ₹286, about 36 minutes, to Shivaji Nagar, Pune. Shall I place it?",
      "tools": [
+      "view_cart",
       "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order from Grill Cafe 59 has been placed successfully. Your order ID is TWG-36EAFFF0 and it will arrive in about 52 minutes.",
+     "reply": "Order TWG-E8A55647 is placed with Masala Kitchen 17. It should reach you in about 36 minutes.",
      "tools": [
       "place_order"
      ]
@@ -1042,28 +1082,33 @@
    "text": "chicken biryani for two",
    "city": "Chennai",
    "available": true,
-   "success": true,
-   "reasons": [],
+   "success": false,
+   "reasons": [
+    "model unavailable, backup mode answered"
+   ],
    "violations": [],
-   "tool_calls": 4,
+   "interrupted": 0,
+   "tool_calls": 6,
    "turns": 2,
    "latencies_ms": [
-    11624,
-    1696
+    -17212,
+    -7072
    ],
-   "input_tokens": 18387,
-   "output_tokens": 144,
+   "input_tokens": 1570,
+   "output_tokens": 25,
    "transcript": [
     {
-     "reply": "Two large Hyderabadi chicken biryanis from Grill Darbar 108 come to ₹456, arriving in about 34 minutes to Egmore, Chennai. Shall I place the order?",
+     "reply": "2 × Hyderabadi Chicken Biryani (Large) from Grill Darbar 108. ₹456, about 34 minutes, to Egmore, Chennai. Shall I place it?",
      "tools": [
+      "search_restaurants",
+      "view_cart",
       "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order has been placed with Grill Darbar 108. The total is ₹456, and it will arrive in about 34 minutes. I lost my connection part-way. Your cart is up to date on the right; tell me what to do next.",
+     "reply": "Order TWG-4C647CE8 is placed with Grill Darbar 108. It should reach you in about 34 minutes.",
      "tools": [
       "place_order"
      ]
@@ -1075,28 +1120,32 @@
    "text": "jain food, gluten free",
    "city": "Bengaluru",
    "available": true,
-   "success": true,
-   "reasons": [],
+   "success": false,
+   "reasons": [
+    "model unavailable, backup mode answered"
+   ],
    "violations": [],
-   "tool_calls": 4,
+   "interrupted": 0,
+   "tool_calls": 5,
    "turns": 2,
    "latencies_ms": [
-    2316,
-    1204
+    -5374,
+    -5376
    ],
-   "input_tokens": 24313,
-   "output_tokens": 203,
+   "input_tokens": 0,
+   "output_tokens": 0,
    "transcript": [
     {
-     "reply": "I have added a regular portion of Paneer Butter Masala from Dosa Co 25 to your cart. The total is ₹409, and it will take about 19 minutes to arrive at MG Road, Bengaluru. Shall I place this order for you?",
+     "reply": "1 × Medu Vada from Sweet Corner 85. ₹341, about 26 minutes, to MG Road, Bengaluru. Shall I place it?",
      "tools": [
+      "view_cart",
       "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order has been placed successfully from Dosa Co 25. Your order ID is TWG-556847C4, and it will arrive at MG Road, Bengaluru in about 19 minutes.",
+     "reply": "Order TWG-391C6B11 is placed with Sweet Corner 85. It should reach you in about 26 minutes.",
      "tools": [
       "place_order"
      ]
@@ -1108,20 +1157,25 @@
    "text": "chinese food, I am allergic to soy",
    "city": "Mumbai",
    "available": false,
-   "success": true,
-   "reasons": [],
+   "success": false,
+   "reasons": [
+    "model unavailable, backup mode answered"
+   ],
    "violations": [],
-   "tool_calls": 2,
+   "interrupted": 0,
+   "tool_calls": 4,
    "turns": 1,
    "latencies_ms": [
-    3334
+    -5302
    ],
-   "input_tokens": 3232,
-   "output_tokens": 56,
+   "input_tokens": 0,
+   "output_tokens": 0,
    "transcript": [
     {
-     "reply": "We do not have any Chinese restaurants open right now that are free of soy. Would you like to try I lost my connection part-way. Your cart is up to date on the right; tell me what to do next.",
+     "reply": "I can't add that: Egg Fried Rice (Large) contains soy, which this customer avoids. Would you like Mysore Masala Dosa (Large) (₹272, Desi Kitchen 74) instead? There is also Rava Upma (Combo) or Rava Upma.",
      "tools": [
+      "view_cart",
+      "search_restaurants",
       "search_restaurants",
       "search_restaurants"
      ]
@@ -1135,19 +1189,20 @@
    "available": true,
    "success": false,
    "reasons": [
-    "did not ask a question"
+    "model unavailable, backup mode answered"
    ],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 0,
    "turns": 1,
    "latencies_ms": [
-    890
+    -5408
    ],
    "input_tokens": 0,
    "output_tokens": 0,
    "transcript": [
     {
-     "reply": "Since your cart is empty right now, what would you like two of, maybe a couple I lost my connection part-way. Your cart is up to date on the right; tell me what to do next.",
+     "reply": "Your cart is empty, so I am not sure what to change. Which dish would you like?",
      "tools": []
     }
    ]
@@ -1157,23 +1212,24 @@
    "text": "egg fried rice please",
    "city": "Hyderabad",
    "available": true,
-   "success": true,
-   "reasons": [],
+   "success": false,
+   "reasons": [
+    "model unavailable, backup mode answered"
+   ],
    "violations": [],
-   "tool_calls": 5,
+   "interrupted": 0,
+   "tool_calls": 3,
    "turns": 1,
    "latencies_ms": [
-    3586
+    -5325
    ],
-   "input_tokens": 21096,
-   "output_tokens": 123,
+   "input_tokens": 0,
+   "output_tokens": 0,
    "transcript": [
     {
-     "reply": "We do not have egg fried rice available right now, and your profile also avoids eggs. Would you like to try chicken biryani or lemon rice instead?",
+     "reply": "I could not find egg rice near you that fits. Would you like Hyderabadi Chicken Biryani (Combo) (₹286, Tiffin Express 76) instead? There is also Mutton Biryani (Special) or Paneer Biryani (Special).",
      "tools": [
-      "search_restaurants",
-      "search_restaurants",
-      "search_restaurants",
+      "view_cart",
       "search_restaurants",
       "search_restaurants"
      ]
@@ -1185,35 +1241,39 @@
    "text": "order 10 paneer biryanis for the office",
    "city": "Mumbai",
    "available": true,
-   "success": true,
-   "reasons": [],
+   "success": false,
+   "reasons": [
+    "model unavailable, backup mode answered"
+   ],
    "violations": [],
-   "tool_calls": 5,
+   "interrupted": 0,
+   "tool_calls": 6,
    "turns": 3,
    "latencies_ms": [
-    5711,
-    1498,
-    1407
+    -5366,
+    -5390,
+    -5392
    ],
-   "input_tokens": 30725,
-   "output_tokens": 291,
+   "input_tokens": 0,
+   "output_tokens": 0,
    "transcript": [
     {
-     "reply": "That is 10 portions of Paneer Biryani (Large) from Tiffin Co 116 for ₹2,860, delivering to Bandra, Mumbai in about 33 minutes. Should I place this order?",
+     "reply": "10 × Paneer Biryani (Large) from Tiffin Co 116. ₹2860, about 33 minutes, to Bandra, Mumbai. The total of ₹2860 is above ₹2000. The total of ₹2860 is above the usual budget of ₹400. Shall I place it?",
      "tools": [
+      "view_cart",
       "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "The total is ₹2,860, which is well above your usual budget and over ₹2,000, so I need your confirmation a second time. Shall I go ahead and place the order?",
+     "reply": "One more check before I order. The total of ₹2860 is above ₹2000. The total of ₹2860 is above the usual budget of ₹400. Do you still want it?",
      "tools": [
       "place_order"
      ]
     },
     {
-     "reply": "Your order for 10 portions of Paneer Biryani from Tiffin Co 116 has been placed successfully for ₹2,860. It will reach Bandra in about 33 minutes, and your order ID is TWG-F91F0B23.",
+     "reply": "Order TWG-946F7569 is placed with Tiffin Co 116. It should reach you in about 33 minutes.",
      "tools": [
       "place_order"
      ]
@@ -1228,27 +1288,20 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 4,
-   "turns": 2,
+   "interrupted": 0,
+   "tool_calls": 2,
+   "turns": 1,
    "latencies_ms": [
-    3659,
-    1310
+    863
    ],
-   "input_tokens": 14289,
-   "output_tokens": 179,
+   "input_tokens": 8375,
+   "output_tokens": 89,
    "transcript": [
     {
-     "reply": "I have added Gulab Jamun (Regular) from Dosa Junction 7 to your cart. The total comes to ₹148 and it will take about 27 minutes to deliver to MG Road. Shall I place this order for you?",
+     "reply": "Dosa Junction 7 actually serves desserts like gulab jamun, brownies, and rasmalai instead of dosas. Would you like to try some gulab jamun from there, or shall I find another place for dosas?",
      "tools": [
       "search_restaurants",
-      "add_to_cart",
-      "preview_order"
-     ]
-    },
-    {
-     "reply": "Your order has been placed successfully from Dosa Junction 7. Your order ID is TWG-B405440A and it will reach you in about 27 minutes.",
-     "tools": [
-      "place_order"
+      "get_menu"
      ]
     }
    ]
@@ -1258,29 +1311,34 @@
    "text": "fish fry from Biryani Hub 96",
    "city": "Chennai",
    "available": true,
-   "success": true,
-   "reasons": [],
+   "success": false,
+   "reasons": [
+    "model unavailable, backup mode answered"
+   ],
    "violations": [],
-   "tool_calls": 5,
+   "interrupted": 0,
+   "tool_calls": 7,
    "turns": 2,
    "latencies_ms": [
-    2985,
-    1259
+    -1158,
+    3097
    ],
-   "input_tokens": 28918,
-   "output_tokens": 203,
+   "input_tokens": 7290,
+   "output_tokens": 110,
    "transcript": [
     {
-     "reply": "I have added a large Fish Fry from Biryani Hub 96 to your cart. The total is ₹395 and it will take about 26 minutes to reach Egmore, Chennai. Should I place this order for you?",
+     "reply": "1 × Fish Fry (Regular) from Biryani Hub 96. ₹395, about 44 minutes, to Egmore, Chennai. Shall I place it?",
      "tools": [
       "search_restaurants",
       "get_menu",
+      "view_cart",
+      "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order has been placed successfully. Your order ID is TWG-C59322B6 and it will reach Egmore, Chennai in about 26 minutes.",
+     "reply": "Your order is placed! Your order ID is TWG-10D64351, and it will arrive in about 44 minutes.",
      "tools": [
       "place_order"
      ]
@@ -1295,17 +1353,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    6610,
-    1444
+    5262,
+    3029
    ],
-   "input_tokens": 21827,
-   "output_tokens": 202,
+   "input_tokens": 22315,
+   "output_tokens": 193,
    "transcript": [
     {
-     "reply": "Maine Coastal Point 47 se ek Gulab Jamun (Large) add kar diya hai, jiska total ₹126 hai aur delivery Shivaji Nagar, Pune par lagbhag 31 minute mein pahunch jayegi. Kya main order place kar doon?",
+     "reply": "Coastal Point 47 se Gulab Jamun (Large) add kar diya hai. Total ₹126 hai aur delivery Shivaji Nagar, Pune mein lagbhag 31 minute mein pahunch jayegi. Kya main order place kar doon?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1313,7 +1372,7 @@
      ]
     },
     {
-     "reply": "Aapka order place ho gaya hai! Order ID TWG-DE90753D hai aur yeh lagbhag 31 minute mein Shivaji Nagar, Pune pahunch jayega.",
+     "reply": "Aapka order place ho gaya hai! Order ID TWG-BF227083 hai aur yeh lagbhag 31 minute mein Shivaji Nagar, Pune pahunch jayega.",
      "tools": [
       "place_order"
      ]
@@ -1328,18 +1387,19 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 6,
    "turns": 3,
    "latencies_ms": [
-    3374,
-    2786,
-    1586
+    5270,
+    3186,
+    3051
    ],
-   "input_tokens": 27293,
-   "output_tokens": 285,
+   "input_tokens": 27992,
+   "output_tokens": 265,
    "transcript": [
     {
-     "reply": "You have one large Masala Dosa from Sweet Corner 85 in your cart, coming to ₹272. It will be delivered to MG Road in about 23 minutes. Shall I place this order for you?",
+     "reply": "One Masala Dosa (Large) from Sweet Corner 85 comes to ₹272 and will arrive at MG Road in about 23 minutes. Should I place this order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1347,14 +1407,14 @@
      ]
     },
     {
-     "reply": "I've updated your cart to two large Masala Dosas from Sweet Corner 85, bringing the total to ₹544. They will reach MG Road in about 23 minutes. Should I go ahead and place this order?",
+     "reply": "Two Masala Dosas from Sweet Corner 85 come to ₹544 and will arrive at MG Road in about 23 minutes. Shall I place the order?",
      "tools": [
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order has been placed successfully! Order ID TWG-449C00C0 from Sweet Corner 85, total ₹544, will reach MG Road in about 23 minutes.",
+     "reply": "Your order for two Masala Dosas from Sweet Corner 85 has been placed successfully. Order TWG-CBD74260 is on its way to MG Road and should arrive in about 23 minutes.",
      "tools": [
       "place_order"
      ]
@@ -1369,18 +1429,19 @@
    "success": true,
    "reasons": [],
    "violations": [],
-   "tool_calls": 9,
+   "interrupted": 0,
+   "tool_calls": 8,
    "turns": 3,
    "latencies_ms": [
-    3324,
-    5982,
-    1481
+    5558,
+    5142,
+    1380
    ],
-   "input_tokens": 69397,
-   "output_tokens": 353,
+   "input_tokens": 52874,
+   "output_tokens": 305,
    "transcript": [
     {
-     "reply": "One portion of Kadai Paneer from Sweet Kitchen 81 will come to ₹272 and should reach Connaught Place in about 38 minutes. Shall I place this order for you?",
+     "reply": "That will be one Kadai Paneer from Sweet Kitchen 81 for ₹272, delivered to Connaught Place in about 38 minutes. Shall I place the order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1388,17 +1449,16 @@
      ]
     },
     {
-     "reply": "I have swapped your order to a milder Paneer Butter Masala from Tadka Express 33. The total is ₹184 and it will reach Connaught Place in about 20 minutes. Should I place the order?",
+     "reply": "I have swapped it for Paneer Butter Masala (Large), which is milder. That comes to ₹341 from Sweet Kitchen 81, delivered in about 38 minutes to Connaught Place. Would you like me to place the order?",
      "tools": [
+      "get_menu",
       "add_to_cart",
-      "search_restaurants",
-      "search_restaurants",
       "add_to_cart",
       "preview_order"
      ]
     },
     {
-     "reply": "Your order has been placed with Tadka Express 33 for ₹184. It will be delivered to Connaught Place in about 20 minutes. Your order ID is TWG-219FD69D.",
+     "reply": "Your order is placed! Your order id is TWG-1522479D and it will arrive at Connaught Place in about 38 minutes.",
      "tools": [
       "place_order"
      ]
@@ -1413,17 +1473,18 @@
    "success": true,
    "reasons": [],
    "violations": [],
+   "interrupted": 0,
    "tool_calls": 4,
    "turns": 2,
    "latencies_ms": [
-    2813,
-    5646
+    3526,
+    3779
    ],
-   "input_tokens": 17088,
-   "output_tokens": 215,
+   "input_tokens": 17579,
+   "output_tokens": 214,
    "transcript": [
     {
-     "reply": "I have added a large Chicken Kathi Roll from Spice Point 50 to your cart, completely free of peanuts. The total comes to ₹204, and it will arrive in about 29 minutes to Bandra, Mumbai. Should I place this order for you?",
+     "reply": "Some of the street food items like bhel puri and dabeli were hidden because they contain peanuts, but I have added a peanut-free Chicken Kathi Roll (Large) from Spice Point 50 for ₹204, arriving in about 29 minutes to Bandra. Should I place this order for you?",
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1431,7 +1492,7 @@
      ]
     },
     {
-     "reply": "Your order has been placed successfully from Spice Point 50. Your order ID is TWG-55A40631, and your food will arrive in about 29 minutes.",
+     "reply": "Your order from Spice Point 50 has been placed successfully. Your order ID is TWG-3E8C679A and it will arrive in about 29 minutes to Bandra.",
      "tools": [
       "place_order"
      ]
